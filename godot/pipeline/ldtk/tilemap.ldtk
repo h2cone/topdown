@@ -1,0 +1,707 @@
+{
+  "jsonVersion": "1.5.3",
+  "worldLayout": "GridVania",
+  "defaultGridSize": 16,
+  "defs": {
+    "layers": [
+      {
+        "uid": 1,
+        "identifier": "Terrain",
+        "type": "IntGrid",
+        "gridSize": 16,
+        "pxOffsetX": 0,
+        "pxOffsetY": 0,
+        "parallaxFactorX": 1.0,
+        "parallaxFactorY": 1.0,
+        "parallaxScaling": false,
+        "intGridValues": [
+          {
+            "value": 1,
+            "identifier": "Wall",
+            "color": "#5b5b5b"
+          }
+        ]
+      },
+      {
+        "uid": 2,
+        "identifier": "Entities",
+        "type": "Entities",
+        "gridSize": 16,
+        "pxOffsetX": 0,
+        "pxOffsetY": 0,
+        "parallaxFactorX": 1.0,
+        "parallaxFactorY": 1.0,
+        "parallaxScaling": false,
+        "intGridValues": []
+      }
+    ],
+    "entities": [
+      {
+        "uid": 1,
+        "identifier": "PlayerStart",
+        "color": "#ffffff",
+        "renderMode": "Rectangle",
+        "hollow": false,
+        "tags": [],
+        "fieldDefs": [],
+        "uiTileRect": null
+      },
+      {
+        "uid": 2,
+        "identifier": "Key",
+        "color": "#f2d35b",
+        "renderMode": "Rectangle",
+        "hollow": false,
+        "tags": [],
+        "fieldDefs": [
+          {
+            "uid": 1,
+            "identifier": "key_id",
+            "__type": "String"
+          }
+        ],
+        "uiTileRect": null
+      },
+      {
+        "uid": 3,
+        "identifier": "Door",
+        "color": "#9b6a3c",
+        "renderMode": "Rectangle",
+        "hollow": false,
+        "tags": [],
+        "fieldDefs": [
+          {
+            "uid": 2,
+            "identifier": "door_kind",
+            "__type": "String"
+          },
+          {
+            "uid": 1,
+            "identifier": "key_id",
+            "__type": "String"
+          },
+          {
+            "uid": 3,
+            "identifier": "link_id",
+            "__type": "String"
+          }
+        ],
+        "uiTileRect": null
+      },
+      {
+        "uid": 4,
+        "identifier": "Block",
+        "color": "#9a8360",
+        "renderMode": "Rectangle",
+        "hollow": false,
+        "tags": [],
+        "fieldDefs": [],
+        "uiTileRect": null
+      },
+      {
+        "uid": 5,
+        "identifier": "Button",
+        "color": "#74a6d8",
+        "renderMode": "Rectangle",
+        "hollow": false,
+        "tags": [],
+        "fieldDefs": [
+          {
+            "uid": 3,
+            "identifier": "link_id",
+            "__type": "String"
+          }
+        ],
+        "uiTileRect": null
+      },
+      {
+        "uid": 6,
+        "identifier": "ExitMarker",
+        "color": "#7bd88f",
+        "renderMode": "Rectangle",
+        "hollow": false,
+        "tags": [],
+        "fieldDefs": [],
+        "uiTileRect": null
+      }
+    ],
+    "tilesets": [],
+    "enums": [],
+    "levelFields": []
+  },
+  "levels": [
+    {
+      "identifier": "Room_0_0",
+      "worldX": 0,
+      "worldY": 0,
+      "pxWid": 128,
+      "pxHei": 96,
+      "layerInstances": [
+        {
+          "__identifier": "Terrain",
+          "__type": "IntGrid",
+          "__cWid": 8,
+          "__cHei": 6,
+          "intGridCsv": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "iid": "layer-Room_0_0-Terrain",
+          "layerDefUid": 1,
+          "__gridSize": 16,
+          "__opacity": 1.0,
+          "__pxTotalOffsetX": 0,
+          "__pxTotalOffsetY": 0,
+          "overrideTilesetUid": null,
+          "__tilesetDefUid": null,
+          "visible": true
+        },
+        {
+          "__identifier": "Entities",
+          "__type": "Entities",
+          "entityInstances": [
+            {
+              "__identifier": "PlayerStart",
+              "__grid": [
+                1,
+                2
+              ],
+              "fieldInstances": [],
+              "iid": "entity-Room_0_0-PlayerStart-0",
+              "defUid": 1,
+              "__smartColor": "#ffffff",
+              "width": 16,
+              "height": 16,
+              "__pivot": [
+                0,
+                0
+              ],
+              "px": [
+                16,
+                32
+              ]
+            },
+            {
+              "__identifier": "Key",
+              "__grid": [
+                2,
+                2
+              ],
+              "fieldInstances": [
+                {
+                  "__identifier": "key_id",
+                  "__value": "red",
+                  "__type": "String"
+                }
+              ],
+              "iid": "entity-Room_0_0-Key-1",
+              "defUid": 2,
+              "__smartColor": "#f2d35b",
+              "width": 16,
+              "height": 16,
+              "__pivot": [
+                0,
+                0
+              ],
+              "px": [
+                32,
+                32
+              ]
+            },
+            {
+              "__identifier": "Door",
+              "__grid": [
+                4,
+                2
+              ],
+              "fieldInstances": [
+                {
+                  "__identifier": "door_kind",
+                  "__value": "key",
+                  "__type": "String"
+                },
+                {
+                  "__identifier": "key_id",
+                  "__value": "red",
+                  "__type": "String"
+                }
+              ],
+              "iid": "entity-Room_0_0-Door-2",
+              "defUid": 3,
+              "__smartColor": "#9b6a3c",
+              "width": 16,
+              "height": 16,
+              "__pivot": [
+                0,
+                0
+              ],
+              "px": [
+                64,
+                32
+              ]
+            },
+            {
+              "__identifier": "Block",
+              "__grid": [
+                2,
+                3
+              ],
+              "fieldInstances": [],
+              "iid": "entity-Room_0_0-Block-3",
+              "defUid": 4,
+              "__smartColor": "#9a8360",
+              "width": 16,
+              "height": 16,
+              "__pivot": [
+                0,
+                0
+              ],
+              "px": [
+                32,
+                48
+              ]
+            },
+            {
+              "__identifier": "Button",
+              "__grid": [
+                3,
+                3
+              ],
+              "fieldInstances": [
+                {
+                  "__identifier": "link_id",
+                  "__value": "a",
+                  "__type": "String"
+                }
+              ],
+              "iid": "entity-Room_0_0-Button-4",
+              "defUid": 5,
+              "__smartColor": "#74a6d8",
+              "width": 16,
+              "height": 16,
+              "__pivot": [
+                0,
+                0
+              ],
+              "px": [
+                48,
+                48
+              ]
+            },
+            {
+              "__identifier": "Door",
+              "__grid": [
+                5,
+                3
+              ],
+              "fieldInstances": [
+                {
+                  "__identifier": "door_kind",
+                  "__value": "pressure",
+                  "__type": "String"
+                },
+                {
+                  "__identifier": "link_id",
+                  "__value": "a",
+                  "__type": "String"
+                }
+              ],
+              "iid": "entity-Room_0_0-Door-5",
+              "defUid": 3,
+              "__smartColor": "#9b6a3c",
+              "width": 16,
+              "height": 16,
+              "__pivot": [
+                0,
+                0
+              ],
+              "px": [
+                80,
+                48
+              ]
+            }
+          ],
+          "iid": "layer-Room_0_0-Entities",
+          "layerDefUid": 2,
+          "__gridSize": 16,
+          "__opacity": 1.0,
+          "__pxTotalOffsetX": 0,
+          "__pxTotalOffsetY": 0,
+          "overrideTilesetUid": null,
+          "__tilesetDefUid": null,
+          "visible": true,
+          "__cWid": 8,
+          "__cHei": 6
+        }
+      ],
+      "iid": "level-Room_0_0",
+      "uid": 1,
+      "__bgColor": "#000000",
+      "worldDepth": 0,
+      "__neighbours": [],
+      "bgRelPath": null,
+      "fieldInstances": []
+    },
+    {
+      "identifier": "Room_1_0",
+      "worldX": 128,
+      "worldY": 0,
+      "pxWid": 128,
+      "pxHei": 96,
+      "layerInstances": [
+        {
+          "__identifier": "Terrain",
+          "__type": "IntGrid",
+          "__cWid": 8,
+          "__cHei": 6,
+          "intGridCsv": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "iid": "layer-Room_1_0-Terrain",
+          "layerDefUid": 1,
+          "__gridSize": 16,
+          "__opacity": 1.0,
+          "__pxTotalOffsetX": 0,
+          "__pxTotalOffsetY": 0,
+          "overrideTilesetUid": null,
+          "__tilesetDefUid": null,
+          "visible": true
+        },
+        {
+          "__identifier": "Entities",
+          "__type": "Entities",
+          "entityInstances": [],
+          "iid": "layer-Room_1_0-Entities",
+          "layerDefUid": 2,
+          "__gridSize": 16,
+          "__opacity": 1.0,
+          "__pxTotalOffsetX": 0,
+          "__pxTotalOffsetY": 0,
+          "overrideTilesetUid": null,
+          "__tilesetDefUid": null,
+          "visible": true,
+          "__cWid": 8,
+          "__cHei": 6
+        }
+      ],
+      "iid": "level-Room_1_0",
+      "uid": 2,
+      "__bgColor": "#000000",
+      "worldDepth": 0,
+      "__neighbours": [],
+      "bgRelPath": null,
+      "fieldInstances": []
+    },
+    {
+      "identifier": "Room_0_1",
+      "worldX": 0,
+      "worldY": 96,
+      "pxWid": 128,
+      "pxHei": 96,
+      "layerInstances": [
+        {
+          "__identifier": "Terrain",
+          "__type": "IntGrid",
+          "__cWid": 8,
+          "__cHei": 6,
+          "intGridCsv": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "iid": "layer-Room_0_1-Terrain",
+          "layerDefUid": 1,
+          "__gridSize": 16,
+          "__opacity": 1.0,
+          "__pxTotalOffsetX": 0,
+          "__pxTotalOffsetY": 0,
+          "overrideTilesetUid": null,
+          "__tilesetDefUid": null,
+          "visible": true
+        },
+        {
+          "__identifier": "Entities",
+          "__type": "Entities",
+          "entityInstances": [],
+          "iid": "layer-Room_0_1-Entities",
+          "layerDefUid": 2,
+          "__gridSize": 16,
+          "__opacity": 1.0,
+          "__pxTotalOffsetX": 0,
+          "__pxTotalOffsetY": 0,
+          "overrideTilesetUid": null,
+          "__tilesetDefUid": null,
+          "visible": true,
+          "__cWid": 8,
+          "__cHei": 6
+        }
+      ],
+      "iid": "level-Room_0_1",
+      "uid": 3,
+      "__bgColor": "#000000",
+      "worldDepth": 0,
+      "__neighbours": [],
+      "bgRelPath": null,
+      "fieldInstances": []
+    },
+    {
+      "identifier": "Room_1_1",
+      "worldX": 128,
+      "worldY": 96,
+      "pxWid": 128,
+      "pxHei": 96,
+      "layerInstances": [
+        {
+          "__identifier": "Terrain",
+          "__type": "IntGrid",
+          "__cWid": 8,
+          "__cHei": 6,
+          "intGridCsv": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "iid": "layer-Room_1_1-Terrain",
+          "layerDefUid": 1,
+          "__gridSize": 16,
+          "__opacity": 1.0,
+          "__pxTotalOffsetX": 0,
+          "__pxTotalOffsetY": 0,
+          "overrideTilesetUid": null,
+          "__tilesetDefUid": null,
+          "visible": true
+        },
+        {
+          "__identifier": "Entities",
+          "__type": "Entities",
+          "entityInstances": [
+            {
+              "__identifier": "ExitMarker",
+              "__grid": [
+                6,
+                2
+              ],
+              "fieldInstances": [],
+              "iid": "entity-Room_1_1-ExitMarker-0",
+              "defUid": 6,
+              "__smartColor": "#7bd88f",
+              "width": 16,
+              "height": 16,
+              "__pivot": [
+                0,
+                0
+              ],
+              "px": [
+                96,
+                32
+              ]
+            }
+          ],
+          "iid": "layer-Room_1_1-Entities",
+          "layerDefUid": 2,
+          "__gridSize": 16,
+          "__opacity": 1.0,
+          "__pxTotalOffsetX": 0,
+          "__pxTotalOffsetY": 0,
+          "overrideTilesetUid": null,
+          "__tilesetDefUid": null,
+          "visible": true,
+          "__cWid": 8,
+          "__cHei": 6
+        }
+      ],
+      "iid": "level-Room_1_1",
+      "uid": 4,
+      "__bgColor": "#000000",
+      "worldDepth": 0,
+      "__neighbours": [],
+      "bgRelPath": null,
+      "fieldInstances": []
+    }
+  ],
+  "iid": "world-main",
+  "externalLevels": false
+}

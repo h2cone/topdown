@@ -1,0 +1,4 @@
+rust/target/
+xtask/target/
+godot/.godot/
+docs/
