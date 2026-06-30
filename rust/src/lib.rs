@@ -13,6 +13,7 @@ unsafe impl ExtensionLibrary for MyExtension {}
 const WORLD_PATH: &str = "res://pipeline/ldtk/tilemap.ldtk";
 const CELL: f32 = 48.0;
 const ENTITY_SIZE: f32 = CELL * 0.68;
+const STATUS_STRIP: f32 = 32.0;
 const ANIMATION_SECONDS: f32 = 0.12;
 
 pub const FLOOR: TileId = 0;
@@ -1485,10 +1486,13 @@ fn direction_for_key(key: Key) -> Option<Dir> {
 
 fn board_origin(viewport_size: Vector2, room_size: Vector2i) -> Vector2 {
     let board_size = Vector2::new(room_size.x as f32 * CELL, room_size.y as f32 * CELL);
-    Vector2::new(
-        ((viewport_size.x - board_size.x) * 0.5).floor(),
-        ((viewport_size.y - board_size.y) * 0.5).floor(),
-    )
+    let vertical_extra = viewport_size.y - board_size.y;
+    let y = if vertical_extra >= STATUS_STRIP {
+        0.0
+    } else {
+        (vertical_extra * 0.5).floor()
+    };
+    Vector2::new(((viewport_size.x - board_size.x) * 0.5).floor(), y)
 }
 
 fn cell_center(origin: Vector2, pos: GridPos) -> Vector2 {

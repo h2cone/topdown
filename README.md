@@ -1,6 +1,6 @@
 # topdown
 
-A Godot 4.6 top-down puzzle adventure prototype powered by a Rust GDExtension turn engine and LDtk-authored rooms.
+A Godot 4 top-down puzzle adventure prototype powered by a Rust GDExtension turn engine and LDtk-authored rooms.
 
 ## Overview
 

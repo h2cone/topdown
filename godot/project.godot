@@ -12,13 +12,16 @@ config_version=5
 
 config/name="topdown-godot"
 run/main_scene="res://main.tscn"
-config/features=PackedStringArray("4.6")
+config/features=PackedStringArray("4.7")
 
 [display]
 
-window/size/viewport_width=640
-window/size/viewport_height=420
-window/stretch/mode="canvas_items"
+window/size/viewport_width=384
+window/size/viewport_height=320
+window/size/window_width_override=768
+window/size/window_height_override=640
+window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
 
 [editor_plugins]
 
