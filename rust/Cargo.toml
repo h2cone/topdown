@@ -7,7 +7,7 @@ edition = "2024"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-godot = { git = "https://github.com/godot-rust/gdext" }
+godot = { git = "https://github.com/godot-rust/gdext" , rev = "770cf1adfc3d74eb7fb089b280f725ee691b40f3" }
 serde_json = "1"
 
 [profile.dev]

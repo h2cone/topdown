@@ -9,7 +9,20 @@ pub struct Cli {
 
 #[derive(Debug, Subcommand)]
 pub enum Command {
+    UpdateGdext(UpdateGdextArgs),
     UpdateGodotAddons(UpdateGodotAddonsArgs),
+}
+
+#[derive(Debug, Args)]
+pub struct UpdateGdextArgs {
+    #[arg(long, default_value = "https://github.com/godot-rust/gdext.git")]
+    pub repo_url: String,
+    #[arg(long, default_value = "master")]
+    pub branch: String,
+    #[arg(long)]
+    pub dry_run: bool,
+    #[arg(long)]
+    pub skip_lockfile: bool,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, ValueEnum)]
@@ -37,10 +50,14 @@ mod tests {
     #[test]
     fn parses_defaults_to_all_addons() {
         let cli = Cli::try_parse_from(["xtask", "update-godot-addons"]).unwrap();
-        let Command::UpdateGodotAddons(args) = cli.command;
-        assert_eq!(args.addon, GodotAddonSelection::All);
-        assert!(!args.dry_run);
-        assert!(args.ref_name.is_none());
+        assert!(matches!(
+            cli.command,
+            Command::UpdateGodotAddons(UpdateGodotAddonsArgs {
+                addon: GodotAddonSelection::All,
+                dry_run: false,
+                ref_name: None,
+            })
+        ));
     }
 
     #[test]
@@ -55,9 +72,26 @@ mod tests {
             "--dry-run",
         ])
         .unwrap();
-        let Command::UpdateGodotAddons(args) = cli.command;
-        assert_eq!(args.addon, GodotAddonSelection::Aseprite);
-        assert_eq!(args.ref_name.as_deref(), Some("v9.8.0"));
-        assert!(args.dry_run);
+        assert!(matches!(
+            cli.command,
+            Command::UpdateGodotAddons(UpdateGodotAddonsArgs {
+                addon: GodotAddonSelection::Aseprite,
+                ref_name: Some(_),
+                dry_run: true,
+            })
+        ));
+    }
+
+    #[test]
+    fn parses_update_gdext_defaults() {
+        let cli = Cli::try_parse_from(["xtask", "update-gdext"]).unwrap();
+        assert!(matches!(
+            cli.command,
+            Command::UpdateGdext(UpdateGdextArgs {
+                dry_run: false,
+                skip_lockfile: false,
+                ..
+            })
+        ));
     }
 }

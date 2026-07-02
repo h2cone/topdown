@@ -1238,15 +1238,8 @@ impl INode2D for TopdownRoot {
         };
         let viewport = self.base().get_viewport_rect();
         let origin = board_origin(viewport.size, room_size);
-        let board_size = Vector2::new(room_size.x as f32 * CELL, room_size.y as f32 * CELL);
 
         self.draw_rect(Vector2::ZERO, viewport.size, color(16, 21, 18));
-        self.draw_rect(
-            origin - Vector2::new(14.0, 14.0),
-            board_size + Vector2::new(28.0, 28.0),
-            color(27, 36, 29),
-        );
-
         for y in 0..room_size.y {
             for x in 0..room_size.x {
                 let floor_color = if (x + y) % 2 == 0 {
@@ -1486,8 +1479,8 @@ fn direction_for_key(key: Key) -> Option<Dir> {
 fn board_origin(viewport_size: Vector2, room_size: Vector2i) -> Vector2 {
     let board_size = Vector2::new(room_size.x as f32 * CELL, room_size.y as f32 * CELL);
     Vector2::new(
-        ((viewport_size.x - board_size.x) * 0.5).floor(),
-        ((viewport_size.y - board_size.y) * 0.5).floor(),
+        ((viewport_size.x - board_size.x) * 0.5).floor().max(0.0),
+        0.0,
     )
 }
 

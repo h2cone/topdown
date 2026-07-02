@@ -5,10 +5,10 @@
 [node name="HUD" type="CanvasLayer" parent="."]
 
 [node name="Status" type="Label" parent="HUD"]
-offset_left = 18.0
-offset_top = 14.0
-offset_right = 360.0
-offset_bottom = 42.0
+offset_left = 6.0
+offset_top = 292.0
+offset_right = 378.0
+offset_bottom = 318.0
 theme_override_colors/font_color = Color(0.909804, 0.917647, 0.815686, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 16
 text = "Room 0,0"
